@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AP Physics C Cheat Sheet</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 9pt; line-height: 1.3; color: #111; background: #fff; }
+
+    .page { padding: 0.4in; }
+    .title-block { margin-bottom: 0.15in; border-bottom: 2px solid #111; padding-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; }
+    .title-block h1 { font-size: 14pt; font-weight: 800; letter-spacing: -0.5px; }
+    .title-block .meta { font-size: 7.5pt; color: #555; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.12in; }
+
+    .section { break-inside: avoid; margin-bottom: 0.08in; }
+    .section.full-width { grid-column: 1 / -1; }
+    .section-header { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 3px 8px; margin-bottom: 6px; border-left: 4px solid; border-radius: 0 3px 3px 0; }
+    .sub-header { font-size: 8.5pt; font-weight: 700; margin: 6px 0 3px 0; padding-bottom: 1px; border-bottom: 1px solid #ddd; }
+    .section-content { padding-left: 4px; }
+
+    .formula-box { border: 1px solid; border-radius: 4px; padding: 5px 8px; margin: 4px 0;
+      break-inside: avoid; font-size: 9pt; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .formula-box .label { font-size: 7.5pt; font-weight: 600; display: block; margin-bottom: 2px; opacity: 0.7; }
+    .formula-box .expr { display: block; }
+    .formula-box .note { font-size: 7pt; color: #555; margin-top: 2px; }
+
+    ul, ol { padding-left: 14px; margin: 3px 0; }
+    li { margin-bottom: 1px; }
+    table { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 4px 0; }
+    th { font-weight: 700; padding: 2px 4px; border: 1px solid #ccc; text-align: left; }
+    td { padding: 2px 4px; border: 1px solid #ddd; }
+
+    .trap { background: #fff3f0; border-left: 3px solid #db4437; padding: 4px 8px; margin: 4px 0;
+      font-size: 8.5pt; break-inside: avoid; border-radius: 0 3px 3px 0; }
+    .trap strong { color: #c62828; }
+    .tip { background: #e8f5e9; border-left: 3px solid #0f9d58; padding: 4px 8px; margin: 4px 0;
+      font-size: 8.5pt; break-inside: avoid; border-radius: 0 3px 3px 0; }
+    .tip strong { color: #2e7d32; }
+
+    .definition { margin: 3px 0; font-size: 8.5pt; }
+    .definition .term { font-weight: 700; }
+    .definition .def { color: #333; }
+
+    /* Section 1: Mechanics Formulas - Blue */
+    .s1 .section-header { border-left-color: #1a73e8; background: #e8f0fe; color: #1a73e8; }
+    .s1 .formula-box { border-color: #1a73e8; background: #f0f5ff; }
+    .s1 th { background: #e8f0fe; }
+
+    /* Section 2: E&M Formulas - Green */
+    .s2 .section-header { border-left-color: #0f9d58; background: #e6f4ea; color: #0f9d58; }
+    .s2 .formula-box { border-color: #0f9d58; background: #f0faf4; }
+    .s2 th { background: #e6f4ea; }
+
+    /* Section 3: Constants - Amber */
+    .s3 .section-header { border-left-color: #f4b400; background: #fef7e0; color: #b58a00; }
+    .s3 .formula-box { border-color: #f4b400; background: #fffdf5; }
+    .s3 th { background: #fef7e0; }
+
+    /* Section 4: Theorems & Laws - Red */
+    .s4 .section-header { border-left-color: #db4437; background: #fce8e6; color: #c62828; }
+    .s4 .formula-box { border-color: #db4437; background: #fff5f4; }
+
+    /* Section 5: Quick Reference - Purple */
+    .s5 .section-header { border-left-color: #ab47bc; background: #f3e5f5; color: #7b1fa2; }
+    .s5 .formula-box { border-color: #ab47bc; background: #faf0fc; }
+    .s5 th { background: #f3e5f5; }
+
+    /* Section 6: Traps - Deep Orange */
+    .s6 .section-header { border-left-color: #ff7043; background: #fbe9e7; color: #d84315; }
+
+    /* Section 7: Tips - Teal */
+    .s7 .section-header { border-left-color: #00acc1; background: #e0f7fa; color: #00838f; }
+
+    @media print {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      body { font-size: 8.5pt; }
+      .page { padding: 0; }
+      @page { size: letter portrait; margin: 0.4in; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="title-block">
+    <h1>AP Physics C &mdash; Complete Cheat Sheet</h1>
+    <div class="meta">Generated 2026-04-06 &bull; Letter &bull; Color</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 1: MECHANICS CORE FORMULAS                 -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s1">
+      <div class="section-header">Mechanics — Kinematics</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Constant-Acceleration Equations</span>
+          <span class="expr">$v = v_0 + at$</span>
+          <span class="expr">$x = x_0 + v_0 t + \tfrac{1}{2}at^2$</span>
+          <span class="expr">$v^2 = v_0^2 + 2a(x - x_0)$</span>
+          <span class="expr">$x = x_0 + \tfrac{1}{2}(v_0 + v)t$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">General Definitions</span>
+          <span class="expr">$v = \dfrac{dx}{dt}, \quad a = \dfrac{dv}{dt} = \dfrac{d^2x}{dt^2}$</span>
+          <span class="expr">$x = \int v\,dt, \quad v = \int a\,dt$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Projectile Motion</span>
+          <span class="expr">$x = v_0 \cos\theta\, t$</span>
+          <span class="expr">$y = v_0 \sin\theta\, t - \tfrac{1}{2}gt^2$</span>
+          <span class="expr">$R = \dfrac{v_0^2 \sin 2\theta}{g}$</span>
+          <span class="note">Range $R$ valid only when launch &amp; landing heights are equal</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Relative Motion</span>
+          <span class="expr">$\vec{v}_{A/C} = \vec{v}_{A/B} + \vec{v}_{B/C}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s1">
+      <div class="section-header">Mechanics — Forces &amp; Newton's Laws</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Newton's Second Law</span>
+          <span class="expr">$\vec{F}_{\text{net}} = m\vec{a} = \dfrac{d\vec{p}}{dt}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Weight &amp; Normal</span>
+          <span class="expr">$F_g = mg$</span>
+          <span class="note">$g = 9.8\;\text{m/s}^2$ near Earth's surface</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Friction</span>
+          <span class="expr">$f_s \leq \mu_s N, \quad f_k = \mu_k N$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Drag (velocity-dependent)</span>
+          <span class="expr">$F_{\text{drag}} = bv \;\text{ or }\; \tfrac{1}{2}C_D \rho A v^2$</span>
+          <span class="note">Terminal velocity when $F_{\text{drag}} = mg$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Spring (Hooke's Law)</span>
+          <span class="expr">$F_s = -kx$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Inclined Plane Components</span>
+          <span class="expr">$F_\parallel = mg\sin\theta, \quad F_\perp = mg\cos\theta$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Circular Motion</span>
+          <span class="expr">$a_c = \dfrac{v^2}{r} = \omega^2 r, \quad F_c = \dfrac{mv^2}{r}$</span>
+          <span class="expr">$v = \omega r, \quad T = \dfrac{2\pi}{\omega} = \dfrac{2\pi r}{v}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s1">
+      <div class="section-header">Mechanics — Energy &amp; Work</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Work</span>
+          <span class="expr">$W = \int \vec{F} \cdot d\vec{r} = Fd\cos\theta$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Work–Energy Theorem</span>
+          <span class="expr">$W_{\text{net}} = \Delta K = \tfrac{1}{2}mv^2 - \tfrac{1}{2}mv_0^2$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Kinetic Energy</span>
+          <span class="expr">$K = \tfrac{1}{2}mv^2$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Potential Energy</span>
+          <span class="expr">$U_g = mgh, \quad U_s = \tfrac{1}{2}kx^2$</span>
+          <span class="expr">$F = -\dfrac{dU}{dx}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Conservation of Energy</span>
+          <span class="expr">$K_i + U_i + W_{\text{nc}} = K_f + U_f$</span>
+          <span class="note">$W_{\text{nc}} = 0$ if only conservative forces act</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Power</span>
+          <span class="expr">$P = \dfrac{dW}{dt} = \vec{F} \cdot \vec{v}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s1">
+      <div class="section-header">Mechanics — Momentum &amp; Collisions</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Momentum &amp; Impulse</span>
+          <span class="expr">$\vec{p} = m\vec{v}$</span>
+          <span class="expr">$\vec{J} = \int \vec{F}\,dt = \Delta\vec{p}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Conservation of Momentum</span>
+          <span class="expr">$\sum \vec{p}_i = \sum \vec{p}_f$ (when $\vec{F}_{\text{ext}} = 0$)</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Collisions</span>
+          <span class="expr">Elastic: $K$ conserved, $\vec{p}$ conserved</span>
+          <span class="expr">Perfectly inelastic: $m_1 v_1 + m_2 v_2 = (m_1+m_2)v_f$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">1D Elastic (equal masses)</span>
+          <span class="expr">Objects exchange velocities</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Center of Mass</span>
+          <span class="expr">$x_{\text{cm}} = \dfrac{\sum m_i x_i}{\sum m_i} = \dfrac{1}{M}\int x\,dm$</span>
+          <span class="expr">$\vec{v}_{\text{cm}} = \dfrac{\sum m_i \vec{v}_i}{M}, \quad \vec{a}_{\text{cm}} = \dfrac{\vec{F}_{\text{ext}}}{M}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s1">
+      <div class="section-header">Mechanics — Rotation</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Rotational Kinematics</span>
+          <span class="expr">$\omega = \omega_0 + \alpha t$</span>
+          <span class="expr">$\theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\alpha t^2$</span>
+          <span class="expr">$\omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0)$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Relationships</span>
+          <span class="expr">$s = r\theta, \quad v = r\omega, \quad a_t = r\alpha$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Torque</span>
+          <span class="expr">$\vec{\tau} = \vec{r} \times \vec{F}, \quad |\tau| = rF\sin\theta$</span>
+          <span class="expr">$\sum \tau = I\alpha$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Moment of Inertia</span>
+          <span class="expr">$I = \sum m_i r_i^2 = \int r^2\,dm$</span>
+          <span class="expr">Parallel axis: $I = I_{\text{cm}} + Md^2$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Rotational Energy</span>
+          <span class="expr">$K_{\text{rot}} = \tfrac{1}{2}I\omega^2$</span>
+          <span class="expr">Rolling: $K = \tfrac{1}{2}mv^2 + \tfrac{1}{2}I\omega^2$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Angular Momentum</span>
+          <span class="expr">$\vec{L} = \vec{r} \times \vec{p} = I\vec{\omega}$</span>
+          <span class="expr">$\vec{\tau}_{\text{net}} = \dfrac{d\vec{L}}{dt}$</span>
+          <span class="note">$L$ conserved when $\tau_{\text{ext}} = 0$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Rolling Without Slipping</span>
+          <span class="expr">$v_{\text{cm}} = R\omega, \quad a_{\text{cm}} = R\alpha$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s1">
+      <div class="section-header">Mechanics — Oscillations &amp; Gravity</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Simple Harmonic Motion</span>
+          <span class="expr">$x(t) = A\cos(\omega t + \phi)$</span>
+          <span class="expr">$v(t) = -A\omega\sin(\omega t + \phi)$</span>
+          <span class="expr">$a(t) = -\omega^2 x$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">SHM Periods</span>
+          <span class="expr">Mass-spring: $T = 2\pi\sqrt{\dfrac{m}{k}}$</span>
+          <span class="expr">Pendulum: $T = 2\pi\sqrt{\dfrac{\ell}{g}}$</span>
+          <span class="expr">Physical: $T = 2\pi\sqrt{\dfrac{I}{mgd}}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">SHM Energy</span>
+          <span class="expr">$E = \tfrac{1}{2}kA^2 = \tfrac{1}{2}mv^2 + \tfrac{1}{2}kx^2$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Universal Gravitation</span>
+          <span class="expr">$F = \dfrac{Gm_1 m_2}{r^2}, \quad U_g = -\dfrac{Gm_1 m_2}{r}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Orbits</span>
+          <span class="expr">$v_{\text{orb}} = \sqrt{\dfrac{GM}{r}}$</span>
+          <span class="expr">$T^2 = \dfrac{4\pi^2}{GM}r^3$ (Kepler's 3rd)</span>
+          <span class="expr">$v_{\text{esc}} = \sqrt{\dfrac{2GM}{r}}$</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 2: E&M CORE FORMULAS                       -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s2">
+      <div class="section-header">E&amp;M — Electrostatics</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Coulomb's Law</span>
+          <span class="expr">$F = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_1 q_2}{r^2} = k\dfrac{q_1 q_2}{r^2}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Electric Field</span>
+          <span class="expr">$\vec{E} = \dfrac{\vec{F}}{q} = \dfrac{1}{4\pi\epsilon_0}\dfrac{Q}{r^2}\hat{r}$</span>
+          <span class="expr">$\vec{E} = -\nabla V = -\dfrac{dV}{dr}\hat{r}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Continuous Charge Distributions</span>
+          <span class="expr">$\vec{E} = \dfrac{1}{4\pi\epsilon_0}\int\dfrac{dq}{r^2}\hat{r}$</span>
+          <span class="expr">$\lambda = \dfrac{dq}{d\ell}, \; \sigma = \dfrac{dq}{dA}, \; \rho = \dfrac{dq}{dV}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Electric Potential</span>
+          <span class="expr">$V = \dfrac{1}{4\pi\epsilon_0}\dfrac{q}{r}$</span>
+          <span class="expr">$V = -\int \vec{E}\cdot d\vec{r}$</span>
+          <span class="expr">$U = qV = \dfrac{kq_1 q_2}{r}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Electric Dipole</span>
+          <span class="expr">$\vec{p} = q\vec{d}$</span>
+          <span class="expr">$\vec{\tau} = \vec{p} \times \vec{E}, \quad U = -\vec{p}\cdot\vec{E}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s2">
+      <div class="section-header">E&amp;M — Gauss's Law &amp; Conductors</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Gauss's Law</span>
+          <span class="expr">$\oint \vec{E}\cdot d\vec{A} = \dfrac{Q_{\text{enc}}}{\epsilon_0}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Common Gaussian Results</span>
+          <span class="expr">Infinite line: $E = \dfrac{\lambda}{2\pi\epsilon_0 r}$</span>
+          <span class="expr">Infinite plane: $E = \dfrac{\sigma}{2\epsilon_0}$</span>
+          <span class="expr">Sphere (outside): $E = \dfrac{Q}{4\pi\epsilon_0 r^2}$</span>
+          <span class="expr">Sphere (inside, uniform): $E = \dfrac{Qr}{4\pi\epsilon_0 R^3}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Conductors in Equilibrium</span>
+          <span class="expr">$\vec{E}_{\text{inside}} = 0, \quad V = \text{const}$</span>
+          <span class="expr">Charge resides on surface</span>
+          <span class="expr">$E_{\text{surface}} = \dfrac{\sigma}{\epsilon_0}$ (normal to surface)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s2">
+      <div class="section-header">E&amp;M — Capacitance &amp; Dielectrics</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Capacitance</span>
+          <span class="expr">$C = \dfrac{Q}{V}$</span>
+          <span class="expr">Parallel plate: $C = \dfrac{\epsilon_0 A}{d}$</span>
+          <span class="expr">Spherical: $C = 4\pi\epsilon_0\dfrac{ab}{b-a}$</span>
+          <span class="expr">Cylindrical: $C = \dfrac{2\pi\epsilon_0 L}{\ln(b/a)}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Combinations</span>
+          <span class="expr">Parallel: $C_{\text{eq}} = C_1 + C_2 + \cdots$</span>
+          <span class="expr">Series: $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \cdots$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Energy Stored</span>
+          <span class="expr">$U = \tfrac{1}{2}CV^2 = \tfrac{1}{2}\dfrac{Q^2}{C} = \tfrac{1}{2}QV$</span>
+          <span class="expr">$u = \tfrac{1}{2}\epsilon_0 E^2$ (energy density)</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Dielectrics</span>
+          <span class="expr">$C' = \kappa C, \quad \epsilon = \kappa\epsilon_0$</span>
+          <span class="note">$\kappa > 1$ always; increases $C$, decreases $E$ inside</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s2">
+      <div class="section-header">E&amp;M — Circuits</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Current &amp; Resistance</span>
+          <span class="expr">$I = \dfrac{dQ}{dt} = nqv_d A$</span>
+          <span class="expr">$V = IR, \quad R = \dfrac{\rho L}{A}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Resistor Combinations</span>
+          <span class="expr">Series: $R_{\text{eq}} = R_1 + R_2 + \cdots$</span>
+          <span class="expr">Parallel: $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \cdots$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Power</span>
+          <span class="expr">$P = IV = I^2 R = \dfrac{V^2}{R}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Kirchhoff's Laws</span>
+          <span class="expr">Junction: $\sum I_{\text{in}} = \sum I_{\text{out}}$</span>
+          <span class="expr">Loop: $\sum \Delta V = 0$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">RC Circuits</span>
+          <span class="expr">Charging: $q(t) = C\mathcal{E}(1 - e^{-t/RC})$</span>
+          <span class="expr">Discharging: $q(t) = Q_0 e^{-t/RC}$</span>
+          <span class="expr">$\tau = RC$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s2">
+      <div class="section-header">E&amp;M — Magnetism</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Force on Moving Charge</span>
+          <span class="expr">$\vec{F} = q\vec{v} \times \vec{B}$</span>
+          <span class="expr">$r = \dfrac{mv}{qB}$ (circular orbit)</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Force on Current-Carrying Wire</span>
+          <span class="expr">$d\vec{F} = Id\vec{\ell} \times \vec{B}$</span>
+          <span class="expr">$F = BIL\sin\theta$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Magnetic Dipole</span>
+          <span class="expr">$\vec{\mu} = NI\vec{A}$</span>
+          <span class="expr">$\vec{\tau} = \vec{\mu}\times\vec{B}, \quad U = -\vec{\mu}\cdot\vec{B}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Biot–Savart Law</span>
+          <span class="expr">$d\vec{B} = \dfrac{\mu_0}{4\pi}\dfrac{Id\vec{\ell}\times\hat{r}}{r^2}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Common B Fields</span>
+          <span class="expr">Long wire: $B = \dfrac{\mu_0 I}{2\pi r}$</span>
+          <span class="expr">Center of loop: $B = \dfrac{\mu_0 I}{2R}$</span>
+          <span class="expr">Solenoid: $B = \mu_0 nI$</span>
+          <span class="expr">Toroid: $B = \dfrac{\mu_0 NI}{2\pi r}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Ampère's Law</span>
+          <span class="expr">$\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{enc}}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s2">
+      <div class="section-header">E&amp;M — Induction &amp; Inductance</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Magnetic Flux</span>
+          <span class="expr">$\Phi_B = \int \vec{B}\cdot d\vec{A} = BA\cos\theta$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Faraday's Law</span>
+          <span class="expr">$\mathcal{E} = -\dfrac{d\Phi_B}{dt}$</span>
+          <span class="expr">$\mathcal{E} = -N\dfrac{d\Phi_B}{dt}$ (N loops)</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Motional EMF</span>
+          <span class="expr">$\mathcal{E} = Bvl$</span>
+          <span class="note">For a rod of length $l$ moving at $v$ in field $B$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Inductance</span>
+          <span class="expr">$\mathcal{E}_L = -L\dfrac{dI}{dt}$</span>
+          <span class="expr">Solenoid: $L = \mu_0 n^2 A\ell$</span>
+          <span class="expr">$U = \tfrac{1}{2}LI^2, \quad u = \dfrac{B^2}{2\mu_0}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">RL Circuits</span>
+          <span class="expr">Growth: $I(t) = \dfrac{\mathcal{E}}{R}(1-e^{-Rt/L})$</span>
+          <span class="expr">Decay: $I(t) = I_0 e^{-Rt/L}$</span>
+          <span class="expr">$\tau = \dfrac{L}{R}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">LC Circuit</span>
+          <span class="expr">$\omega = \dfrac{1}{\sqrt{LC}}, \quad q(t) = Q_0\cos(\omega t + \phi)$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Maxwell's Equations (integral)</span>
+          <span class="expr">$\oint \vec{E}\cdot d\vec{A} = \dfrac{Q_{\text{enc}}}{\epsilon_0}$</span>
+          <span class="expr">$\oint \vec{B}\cdot d\vec{A} = 0$</span>
+          <span class="expr">$\oint \vec{E}\cdot d\vec{\ell} = -\dfrac{d\Phi_B}{dt}$</span>
+          <span class="expr">$\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{enc}} + \mu_0\epsilon_0\dfrac{d\Phi_E}{dt}$</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 3: CONSTANTS & UNITS                       -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s3">
+      <div class="section-header">Constants &amp; Units</div>
+      <div class="section-content">
+        <table>
+          <tr><th>Constant</th><th>Symbol</th><th>Value</th></tr>
+          <tr><td>Gravitational accel.</td><td>$g$</td><td>$9.8\;\text{m/s}^2$</td></tr>
+          <tr><td>Gravitational const.</td><td>$G$</td><td>$6.67\times10^{-11}\;\text{N·m}^2/\text{kg}^2$</td></tr>
+          <tr><td>Coulomb const.</td><td>$k$</td><td>$8.99\times10^{9}\;\text{N·m}^2/\text{C}^2$</td></tr>
+          <tr><td>Permittivity of free space</td><td>$\epsilon_0$</td><td>$8.85\times10^{-12}\;\text{C}^2/\text{N·m}^2$</td></tr>
+          <tr><td>Permeability of free space</td><td>$\mu_0$</td><td>$4\pi\times10^{-7}\;\text{T·m/A}$</td></tr>
+          <tr><td>Elementary charge</td><td>$e$</td><td>$1.6\times10^{-19}\;\text{C}$</td></tr>
+          <tr><td>Electron mass</td><td>$m_e$</td><td>$9.11\times10^{-31}\;\text{kg}$</td></tr>
+          <tr><td>Proton mass</td><td>$m_p$</td><td>$1.67\times10^{-27}\;\text{kg}$</td></tr>
+          <tr><td>Speed of light</td><td>$c$</td><td>$3\times10^8\;\text{m/s}$</td></tr>
+          <tr><td>Boltzmann const.</td><td>$k_B$</td><td>$1.38\times10^{-23}\;\text{J/K}$</td></tr>
+          <tr><td>Earth mass</td><td>$M_E$</td><td>$5.97\times10^{24}\;\text{kg}$</td></tr>
+          <tr><td>Earth radius</td><td>$R_E$</td><td>$6.37\times10^{6}\;\text{m}$</td></tr>
+        </table>
+        <div class="formula-box">
+          <span class="label">SI Prefixes (common)</span>
+          <span class="expr">$\text{G}=10^9,\;\text{M}=10^6,\;\text{k}=10^3,\;\text{c}=10^{-2},\;\text{m}=10^{-3},\;\mu=10^{-6},\;\text{n}=10^{-9},\;\text{p}=10^{-12}$</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 4: THEOREMS & LAWS                         -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s4">
+      <div class="section-header">Key Theorems &amp; Laws</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Newton's Laws</span>
+          <span class="expr">1st: Object at rest/constant $\vec{v}$ unless net force acts</span>
+          <span class="expr">2nd: $\vec{F}_{\text{net}} = m\vec{a}$</span>
+          <span class="expr">3rd: $\vec{F}_{AB} = -\vec{F}_{BA}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Conservation Laws</span>
+          <span class="expr">Energy: conserved if all forces conservative (or account for $W_{\text{nc}}$)</span>
+          <span class="expr">Momentum: conserved if no external force</span>
+          <span class="expr">Angular momentum: conserved if no external torque</span>
+          <span class="expr">Charge: conserved always</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Lenz's Law</span>
+          <span class="expr">Induced current opposes the change in flux that caused it</span>
+          <span class="note">Explains the negative sign in Faraday's law</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Superposition Principle</span>
+          <span class="expr">$\vec{E}$, $\vec{B}$, $V$ fields add as vectors/scalars from each source</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Shell Theorem</span>
+          <span class="expr">Uniform sphere acts as point mass/charge at center (outside)</span>
+          <span class="expr">Inside a uniform shell: $g = 0$ and $E = 0$</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 5: QUICK REFERENCE TABLES                  -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s5 full-width">
+      <div class="section-header">Moments of Inertia</div>
+      <div class="section-content">
+        <table>
+          <tr><th>Shape</th><th>Axis</th><th>$I$</th></tr>
+          <tr><td>Thin rod (length $L$)</td><td>Center</td><td>$\tfrac{1}{12}ML^2$</td></tr>
+          <tr><td>Thin rod (length $L$)</td><td>End</td><td>$\tfrac{1}{3}ML^2$</td></tr>
+          <tr><td>Solid cylinder/disk (radius $R$)</td><td>Central axis</td><td>$\tfrac{1}{2}MR^2$</td></tr>
+          <tr><td>Hollow cylinder (radii $R_1, R_2$)</td><td>Central axis</td><td>$\tfrac{1}{2}M(R_1^2+R_2^2)$</td></tr>
+          <tr><td>Thin-walled cylinder (radius $R$)</td><td>Central axis</td><td>$MR^2$</td></tr>
+          <tr><td>Solid sphere (radius $R$)</td><td>Through center</td><td>$\tfrac{2}{5}MR^2$</td></tr>
+          <tr><td>Thin spherical shell (radius $R$)</td><td>Through center</td><td>$\tfrac{2}{3}MR^2$</td></tr>
+          <tr><td>Rectangular plate ($a \times b$)</td><td>Center, $\perp$ to plate</td><td>$\tfrac{1}{12}M(a^2+b^2)$</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section s5">
+      <div class="section-header">Calculus Quick Reference</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Key Derivatives</span>
+          <span class="expr">$\dfrac{d}{dx}x^n = nx^{n-1}$</span>
+          <span class="expr">$\dfrac{d}{dx}\sin x = \cos x$</span>
+          <span class="expr">$\dfrac{d}{dx}\cos x = -\sin x$</span>
+          <span class="expr">$\dfrac{d}{dx}e^{ax} = ae^{ax}$</span>
+          <span class="expr">$\dfrac{d}{dx}\ln x = \dfrac{1}{x}$</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Key Integrals</span>
+          <span class="expr">$\int x^n dx = \dfrac{x^{n+1}}{n+1} + C \;(n\neq -1)$</span>
+          <span class="expr">$\int \dfrac{1}{x}dx = \ln|x| + C$</span>
+          <span class="expr">$\int e^{ax}dx = \dfrac{1}{a}e^{ax} + C$</span>
+          <span class="expr">$\int \sin x\,dx = -\cos x + C$</span>
+          <span class="expr">$\int \cos x\,dx = \sin x + C$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s5">
+      <div class="section-header">Vector Math</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Dot &amp; Cross Products</span>
+          <span class="expr">$\vec{A}\cdot\vec{B} = AB\cos\theta = A_xB_x+A_yB_y+A_zB_z$</span>
+          <span class="expr">$|\vec{A}\times\vec{B}| = AB\sin\theta$</span>
+          <span class="note">Cross product: use right-hand rule for direction</span>
+        </div>
+        <div class="formula-box">
+          <span class="label">Unit Vector</span>
+          <span class="expr">$\hat{r} = \dfrac{\vec{r}}{|\vec{r}|}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section s5">
+      <div class="section-header">Resistor Color Code</div>
+      <div class="section-content">
+        <div class="formula-box">
+          <span class="label">Digit Values</span>
+          <span class="expr">Black=0, Brown=1, Red=2, Orange=3, Yellow=4</span>
+          <span class="expr">Green=5, Blue=6, Violet=7, Gray=8, White=9</span>
+          <span class="note">Tolerance: Gold=5%, Silver=10%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 6: COMMON TRAPS                            -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s6">
+      <div class="section-header">Common Traps</div>
+      <div class="section-content">
+        <div class="trap">
+          <strong>Sign of work by friction:</strong> $W_f = -f_k d$ always negative (removes energy). Never use $\cos 0°$ for friction.
+        </div>
+        <div class="trap">
+          <strong>Centripetal ≠ centrifugal:</strong> Centripetal force is real (toward center). There is no outward force in the inertial frame.
+        </div>
+        <div class="trap">
+          <strong>$v=0$ doesn't mean $a=0$:</strong> At the top of projectile motion, $v_y=0$ but $a_y = -g$. At max spring compression, $v=0$ but $a \neq 0$.
+        </div>
+        <div class="trap">
+          <strong>Gauss's law:</strong> $E$ on the surface is due to ALL charges, but $Q_{\text{enc}}$ counts only charges INSIDE the surface.
+        </div>
+        <div class="trap">
+          <strong>Capacitor with dielectric:</strong> If battery stays connected: $V$ fixed, $Q$ increases. If disconnected: $Q$ fixed, $V$ decreases.
+        </div>
+        <div class="trap">
+          <strong>$U_g = mgh$ vs. $U_g = -GMm/r$:</strong> Use $mgh$ near surface only. Use $-GMm/r$ for orbits and escape problems. Don't mix them.
+        </div>
+        <div class="trap">
+          <strong>Rolling objects:</strong> Static friction does rolling — it does NO work. Use $K_{\text{total}} = \tfrac{1}{2}mv^2 + \tfrac{1}{2}I\omega^2$.
+        </div>
+        <div class="trap">
+          <strong>Series vs. parallel confusion:</strong> Capacitors in series add like resistors in parallel (reciprocals), and vice versa.
+        </div>
+        <div class="trap">
+          <strong>Flux sign:</strong> Choose a consistent area vector direction. If $\vec{B}$ enters the loop and is increasing, induced current opposes (Lenz's).
+        </div>
+        <div class="trap">
+          <strong>Cross product direction:</strong> $\vec{F} = q\vec{v}\times\vec{B}$. For negative charges, force is opposite the right-hand rule direction.
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 7: MNEMONICS & TIPS                        -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <div class="section s7">
+      <div class="section-header">Mnemonics &amp; Tips</div>
+      <div class="section-content">
+        <div class="tip">
+          <strong>Right-Hand Rules:</strong> (1) Curl fingers from $\vec{A}$ to $\vec{B}$ — thumb points in $\vec{A}\times\vec{B}$ direction. (2) Thumb = current, curl = $\vec{B}$ field around wire. (3) Curl fingers in current direction of loop — thumb = $\vec{\mu}$ (or $\vec{B}$ through loop).
+        </div>
+        <div class="tip">
+          <strong>RC/RL time constants:</strong> At $t=\tau$, value reaches 63% of final (growth) or drops to 37% of initial (decay). At $5\tau$, essentially complete.
+        </div>
+        <div class="tip">
+          <strong>"SOS CaHSOH TaOA":</strong> $\sin=\text{opp/hyp}$, $\cos=\text{adj/hyp}$, $\tan=\text{opp/adj}$
+        </div>
+        <div class="tip">
+          <strong>Dimensional analysis:</strong> Always check units. Energy = $\text{kg·m}^2/\text{s}^2 = \text{J}$. Force = $\text{kg·m/s}^2 = \text{N}$. If units don't match, the equation is wrong.
+        </div>
+        <div class="tip">
+          <strong>Free-body diagram first:</strong> ALWAYS draw an FBD before writing $F=ma$. Label all forces with magnitudes. Set up coordinates with one axis along acceleration.
+        </div>
+        <div class="tip">
+          <strong>Energy vs. Forces:</strong> Use energy when you know start/end states but not the path. Use $F=ma$ when you need acceleration or time.
+        </div>
+        <div class="tip">
+          <strong>Parallel axis shortcut:</strong> Always calculate $I$ about the CM first, then shift: $I = I_{\text{cm}} + Md^2$.
+        </div>
+        <div class="tip">
+          <strong>Gauss/Ampère symmetry check:</strong> Only useful when $E$ or $B$ is constant on the Gaussian surface / Amperian loop. Must have planar, cylindrical, or spherical symmetry.
+        </div>
+        <div class="tip">
+          <strong>FRQ strategy:</strong> Show ALL work. Write the governing equation first, then substitute. Even if you get a wrong number, correct setup earns partial credit.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .grid -->
+</div><!-- .page -->
+</body>
+</html>
